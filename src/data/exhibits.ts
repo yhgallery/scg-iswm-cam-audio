@@ -22,7 +22,6 @@ export const MAIN_EXHIBITS: ExhibitItem[] = [
   {
     id: 'welcome',
     title: "Welcome & Singapore's Urban Transformation",
-    floor: 'L1',
     image: '/assets/aistudio/image_e2212675.png',
     imageAlt:
       "Panoramic view of Singapore's downtown Marina Bay skyline reflecting across the waterfront.",
@@ -32,7 +31,6 @@ export const MAIN_EXHIBITS: ExhibitItem[] = [
   {
     id: 'longTermPlanning',
     title: 'Long-Term Planning',
-    floor: 'L1',
     image: '/assets/aistudio/image_c5efee23.png',
     imageAlt:
       'Singapore Long-Term Plan land-use map showing residential, commercial, nature corridors, and future reclamation zones with legend.',
