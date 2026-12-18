@@ -13,62 +13,69 @@ export interface AudioTrackConfig {
   parentId?: 'islandwide';
 }
 
+function resolveTrackSrc(id: string, filename: string): string {
+  if (BLOB_BASE) {
+    return `${BLOB_BASE.replace(/\/+$/, '')}/${encodeURIComponent(filename)}`;
+  }
+  return `/api/audio?id=${encodeURIComponent(id)}`;
+}
+
 export const AUDIO_TRACKS = {
   welcome: {
     title: "Welcome & Singapore's Urban Transformation",
     floor: 'L1' as FloorLevel,
     duration: 240,
-    src: BLOB_BASE ? `${BLOB_BASE}/welcome.mp3` : '',
+    src: resolveTrackSrc('welcome', 'Welcome.mp3'),
   },
   longTermPlanning: {
     title: 'Long-Term Planning',
     floor: 'L1' as FloorLevel,
     duration: 210,
-    src: BLOB_BASE ? `${BLOB_BASE}/long-term-planning.mp3` : '',
+    src: resolveTrackSrc('longTermPlanning', 'Long-term planning.mp3'),
   },
   islandwide: {
     title: 'Islandwide Model',
     floor: 'L1' as FloorLevel,
     duration: 270,
-    src: BLOB_BASE ? `${BLOB_BASE}/islandwide.mp3` : '',
+    src: resolveTrackSrc('islandwide', 'Islandwide Model.mp3'),
   },
   gsw: {
     title: 'Greater Southern Waterfront',
     floor: 'L1' as FloorLevel,
     duration: 135,
-    src: BLOB_BASE ? `${BLOB_BASE}/greater-southern-waterfront.mp3` : '',
+    src: resolveTrackSrc('gsw', 'Greater Southern Waterfront.mp3'),
     parentId: 'islandwide' as const,
   },
   longIsland: {
     title: "'Long Island'",
     floor: 'L1' as FloorLevel,
     duration: 105,
-    src: BLOB_BASE ? `${BLOB_BASE}/long-island.mp3` : '',
+    src: resolveTrackSrc('longIsland', 'Long Island.mp3'),
     parentId: 'islandwide' as const,
   },
   payaLebar: {
     title: 'Paya Lebar Air Base',
     floor: 'L1' as FloorLevel,
     duration: 150,
-    src: BLOB_BASE ? `${BLOB_BASE}/paya-lebar.mp3` : '',
+    src: resolveTrackSrc('payaLebar', 'Paya Lebar Airbase.mp3'),
     parentId: 'islandwide' as const,
   },
   centralArea: {
     title: 'Central Area Model',
     floor: 'L2' as FloorLevel,
     duration: 225,
-    src: BLOB_BASE ? `${BLOB_BASE}/central-area.mp3` : '',
+    src: resolveTrackSrc('centralArea', 'Central Area Model.mp3'),
   },
   dreamLab: {
     title: 'Dream Lab',
     floor: 'L1' as FloorLevel,
     duration: 180,
-    src: BLOB_BASE ? `${BLOB_BASE}/dream-lab.mp3` : '',
+    src: resolveTrackSrc('dreamLab', 'Dream Lab.mp3'),
   },
   conclusion: {
     title: 'Conclusion',
     duration: 195,
-    src: BLOB_BASE ? `${BLOB_BASE}/conclusion.mp3` : '',
+    src: resolveTrackSrc('conclusion', 'Conclusion.mp3'),
   },
 } satisfies Record<string, AudioTrackConfig>;
 

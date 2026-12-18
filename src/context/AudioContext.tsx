@@ -111,6 +111,7 @@ export const AudioProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const [feedback, setFeedback] = useState<VisitorFeedback | null>(() => readStorageFeedback());
 
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const pendingSeekRef = useRef<number | null>(null);
   const trackConfig = AUDIO_TRACKS[currentTrackId];
   const isSimulated = !trackConfig.src || audioLoadFailed;
 
@@ -297,6 +298,7 @@ export const AudioProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       setIsPlayerVisible(true);
 
       if (id !== currentTrackId) {
+        pendingSeekRef.current = clamped;
         setCurrentTrackId(id);
         setDuration(AUDIO_TRACKS[id].duration);
       }
@@ -423,6 +425,20 @@ export const AudioProvider: React.FC<{ children: React.ReactNode }> = ({ childre
           const mediaDuration = e.currentTarget.duration;
           if (Number.isFinite(mediaDuration) && mediaDuration > 0) {
             setDuration(mediaDuration);
+          }
+          if (pendingSeekRef.current !== null) {
+            const target = Math.max(
+              0,
+              Math.min(
+                Number.isFinite(mediaDuration) && mediaDuration > 0
+                  ? mediaDuration
+                  : pendingSeekRef.current,
+                pendingSeekRef.current
+              )
+            );
+            e.currentTarget.currentTime = target;
+            setCurrentTime(target);
+            pendingSeekRef.current = null;
           }
         }}
         onTimeUpdate={(e) => {

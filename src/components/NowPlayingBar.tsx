@@ -108,7 +108,7 @@ export const NowPlayingBar: React.FC<NowPlayingBarProps> = ({ onOpenTranscript }
               aria-label="Seek audio position"
               className="civic-scrubber"
               style={{
-                background: `linear-gradient(to right, #10b981 0%, #10b981 ${progressPercent}%, rgba(255,255,255,0.22) ${progressPercent}%, rgba(255,255,255,0.22) 100%)`,
+                backgroundImage: `linear-gradient(to right, #10b981 0%, #10b981 ${progressPercent}%, rgba(255,255,255,0.22) ${progressPercent}%, rgba(255,255,255,0.22) 100%)`,
                 backgroundSize: '100% 5px',
                 backgroundRepeat: 'no-repeat',
                 backgroundPosition: 'center',

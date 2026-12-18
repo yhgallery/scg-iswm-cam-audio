@@ -40,13 +40,18 @@ export const TranscriptView: React.FC<TranscriptViewProps> = ({
   const progressPercent =
     displayDuration > 0 ? Math.min(100, (displayTime / displayDuration) * 100) : 0;
 
-  // Determine active paragraph synced with playback time
+  const timeScale =
+    track.duration > 0 && displayDuration > 0 ? displayDuration / track.duration : 1;
+
+  // Determine active paragraph synced proportionally with actual audio duration
   const activeSegmentIndex = segments.findIndex((seg, index) => {
+    const scaledStart = seg.startTime * timeScale;
+    const scaledEnd = seg.endTime * timeScale;
     const isLast = index === segments.length - 1;
     if (isLast) {
-      return displayTime >= seg.startTime;
+      return displayTime >= scaledStart;
     }
-    return displayTime >= seg.startTime && displayTime < seg.endTime;
+    return displayTime >= scaledStart && displayTime < scaledEnd;
   });
 
   const resolvedActiveIndex = activeSegmentIndex === -1 ? 0 : activeSegmentIndex;
@@ -179,7 +184,7 @@ export const TranscriptView: React.FC<TranscriptViewProps> = ({
                 aria-label="Seek transcript audio"
                 className="civic-scrubber"
                 style={{
-                  background: `linear-gradient(to right, #10b981 0%, #10b981 ${progressPercent}%, rgba(255,255,255,0.22) ${progressPercent}%, rgba(255,255,255,0.22) 100%)`,
+                  backgroundImage: `linear-gradient(to right, #10b981 0%, #10b981 ${progressPercent}%, rgba(255,255,255,0.22) ${progressPercent}%, rgba(255,255,255,0.22) 100%)`,
                   backgroundSize: '100% 5px',
                   backgroundRepeat: 'no-repeat',
                   backgroundPosition: 'center',
@@ -197,12 +202,13 @@ export const TranscriptView: React.FC<TranscriptViewProps> = ({
             <div className="space-y-3">
               {segments.map((segment, index) => {
                 const isActive = index === resolvedActiveIndex;
+                const scaledStart = Math.round(segment.startTime * timeScale);
                 return (
                   <button
                     key={segment.id}
                     ref={isActive ? activeParagraphRef : null}
                     type="button"
-                    onClick={() => seekTrack(trackId, segment.startTime, true)}
+                    onClick={() => seekTrack(trackId, scaledStart, true)}
                     className={`w-full text-left block rounded-r-xl rounded-l-sm px-4 py-3.5 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#059669] ${
                       isActive
                         ? 'bg-[#d1fae5] border-l-4 border-[#059669] text-[#1e3a5f]'
@@ -214,7 +220,7 @@ export const TranscriptView: React.FC<TranscriptViewProps> = ({
                         isActive ? 'text-[#059669]' : 'text-slate-400'
                       }`}
                     >
-                      {formatTime(segment.startTime)}
+                      {formatTime(scaledStart)}
                     </span>
                     <p
                       className={`text-[15.5px] leading-[1.7] ${
