@@ -1,0 +1,6 @@
+{
+  "name": "Singapore City Gallery Audio Guide",
+  "description": "Mobile-first audio guide prototype for the Urban Redevelopment Authority's Singapore City Gallery with synced narration transcripts, bookmarks, and journey summary.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
